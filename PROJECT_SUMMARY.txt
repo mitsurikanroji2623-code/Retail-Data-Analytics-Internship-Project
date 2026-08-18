@@ -1,0 +1,18 @@
+PROJECT TITLE
+Retail Intelligence and Sales Performance Analytics Using Python and Streamlit
+
+PURPOSE
+To convert retail transaction data into an interactive management dashboard for sales, product, store, promotion, inventory, audit and data-quality analysis.
+
+MAIN FEATURES
+- Executive KPIs with previous-period comparisons
+- Product, region and store performance analysis
+- Inventory and audit exception signals
+- Promotion, channel, payment and holiday analysis
+- Automatic business insights
+- Source data validation and quality scoring
+- CSV and management-summary downloads
+- Modular, deployment-ready project structure
+
+TECHNOLOGIES
+Python, Pandas, NumPy, Plotly, Streamlit and Jupyter Notebook
