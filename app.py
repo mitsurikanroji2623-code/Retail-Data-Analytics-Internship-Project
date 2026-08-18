@@ -40,36 +40,155 @@ DEFAULT_DATA_FILE = Path(__file__).parent / "Retail_Dataset_Rupees_4000_Clean.cs
 
 
 def render_auth_screen() -> None:
-    """Render a simple centred login / sign-up screen and stop the script
-    from proceeding further until the user is authenticated."""
+    """Render a futuristic centred login / sign-up screen and stop the script
+    from proceeding further until the user is authenticated.
+
+    This screen intentionally uses a fixed dark "glass" theme (instead of
+    following Streamlit's light/dark toggle) so its contrast is guaranteed
+    and never depends on which app theme the viewer has selected.
+    """
     st.markdown(
         dedent("""\
         <style>
+        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap');
+
+        /* Full-bleed dark, animated backdrop behind the login card */
+        [data-testid="stAppViewContainer"] {
+            background: radial-gradient(circle at 15% 15%, #10243F 0%, #050B14 45%, #030509 100%);
+            background-attachment: fixed;
+        }
+        [data-testid="stHeader"] {background: transparent;}
+        [data-testid="stSidebar"] {display: none;}
+        [data-testid="stAppViewContainer"] * {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .auth-glow-wrap {
+            position: relative;
+            max-width: 430px;
+            margin: 4vh auto 0 auto;
+        }
+        .auth-glow-wrap::before {
+            content: "";
+            position: absolute;
+            inset: -2px;
+            background: linear-gradient(135deg, #38BDF8, #818CF8, #38BDF8);
+            background-size: 200% 200%;
+            border-radius: 20px;
+            filter: blur(14px);
+            opacity: 0.55;
+            animation: authGlow 6s ease-in-out infinite;
+            z-index: 0;
+        }
+        @keyframes authGlow {
+            0%, 100% {background-position: 0% 50%; opacity: 0.45;}
+            50% {background-position: 100% 50%; opacity: 0.75;}
+        }
+
         .auth-header {
-            background: linear-gradient(110deg, #153A5B, #286A9E);
-            color: white;
-            padding: 22px 26px;
-            border-radius: 14px;
-            margin: 10px auto 22px auto;
-            max-width: 420px;
+            position: relative;
+            z-index: 1;
             text-align: center;
+            padding: 30px 26px 18px 26px;
         }
-        .auth-header h1 {margin: 0; font-size: 1.6rem;}
-        .auth-header p {margin: 7px 0 0 0; opacity: 0.9; font-size: 0.92rem;}
+        .auth-header .auth-icon {
+            font-size: 2.1rem;
+            filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.7));
+        }
+        .auth-header h1 {
+            margin: 10px 0 0 0;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 1.55rem;
+            background: linear-gradient(90deg, #7DD3FC, #A5B4FC 55%, #F0ABFC);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 0.3px;
+        }
+        .auth-header p {
+            margin: 8px 0 0 0;
+            color: #94A3B8;
+            font-size: 0.9rem;
+        }
+
         div[data-testid="stForm"] {
-            max-width: 420px;
-            margin: 0 auto;
-            background: white;
-            border: 1px solid #E5E7EB;
-            border-radius: 14px;
-            padding: 20px 22px 6px 22px;
-            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+            position: relative;
+            z-index: 1;
+            max-width: 430px;
+            margin: 0 auto 4vh auto;
+            background: rgba(15, 23, 42, 0.72);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(148, 163, 184, 0.18);
+            border-radius: 18px;
+            padding: 26px 26px 10px 26px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
         }
-        div[data-testid="stTabs"] {max-width: 420px; margin: 0 auto;}
+
+        div[data-testid="stTabs"] {max-width: 430px; margin: 0 auto; position: relative; z-index: 1;}
+        div[data-testid="stTabs"] button[role="tab"] {
+            color: #94A3B8;
+            font-weight: 500;
+        }
+        div[data-testid="stTabs"] button[aria-selected="true"] {
+            color: #E0F2FE !important;
+        }
+        div[data-testid="stTabs"] [data-baseweb="tab-highlight"] {
+            background-color: #38BDF8;
+            box-shadow: 0 0 8px rgba(56, 189, 248, 0.8);
+        }
+        div[data-testid="stTabs"] [data-baseweb="tab-border"] {
+            background-color: rgba(148, 163, 184, 0.15);
+        }
+
+        /* Text inputs: dark glass field with light, always-legible text */
+        div[data-testid="stForm"] label p {
+            color: #CBD5E1 !important;
+            font-size: 0.86rem;
+            font-weight: 500;
+        }
+        div[data-testid="stForm"] input {
+            background-color: rgba(2, 6, 23, 0.55) !important;
+            color: #F1F5F9 !important;
+            border: 1px solid rgba(148, 163, 184, 0.25) !important;
+            border-radius: 9px !important;
+        }
+        div[data-testid="stForm"] input::placeholder {color: #64748B !important;}
+        div[data-testid="stForm"] input:focus {
+            border: 1px solid #38BDF8 !important;
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.22) !important;
+        }
+        div[data-testid="stForm"] [data-testid="stTextInput"] > div {
+            background-color: transparent !important;
+        }
+
+        div[data-testid="stFormSubmitButton"] button {
+            background: linear-gradient(100deg, #0EA5E9, #6366F1) !important;
+            color: white !important;
+            border: none !important;
+            border-radius: 10px !important;
+            font-weight: 600 !important;
+            padding: 10px 0 !important;
+            box-shadow: 0 4px 18px rgba(56, 189, 248, 0.35);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+        div[data-testid="stFormSubmitButton"] button:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 22px rgba(99, 102, 241, 0.5);
+        }
+        div[data-testid="stFormSubmitButton"] button p {color: white !important;}
+
+        div[data-testid="stForm"] [data-testid="stAlert"] {
+            border-radius: 10px;
+        }
         </style>
-        <div class="auth-header">
-          <h1>📊 Retail Intelligence Dashboard</h1>
-          <p>Sign in to access the analytics dashboard</p>
+        <div class="auth-glow-wrap">
+          <div class="auth-header">
+            <span class="auth-icon">📊</span>
+            <h1>Retail Intelligence Dashboard</h1>
+            <p>Sign in to access the analytics dashboard</p>
+          </div>
         </div>
         """),
         unsafe_allow_html=True,
@@ -182,24 +301,42 @@ st.markdown(
     dedent("""\
     <style>
     .block-container {padding-top: 1.3rem; padding-bottom: 2rem;}
+
+    /* Metric cards: pinned white "surface" cards. Text color is pinned to
+       dark explicitly (not left to the theme default) so it stays readable
+       whether the app is in light or dark mode. */
     [data-testid="stMetric"] {
-        background: white;
+        background: #FFFFFF;
         border: 1px solid #E5E7EB;
         padding: 14px 16px;
         border-radius: 12px;
-        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+        transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
+    [data-testid="stMetric"]:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgba(31, 78, 120, 0.14);
+    }
+    [data-testid="stMetric"] [data-testid="stMetricValue"] {color: #0F2A44 !important;}
+    [data-testid="stMetric"] [data-testid="stMetricLabel"] {color: #4B5A6B !important;}
+    [data-testid="stMetric"] [data-testid="stMetricDelta"] {color: inherit;}
+
     .dashboard-header {
-        background: linear-gradient(110deg, #153A5B, #286A9E);
+        background: linear-gradient(110deg, #153A5B, #286A9E 60%, #1F6FA6);
         color: white;
         padding: 22px 26px;
         border-radius: 14px;
         margin-bottom: 18px;
+        box-shadow: 0 6px 22px rgba(21, 58, 91, 0.35);
     }
-    .dashboard-header h1 {margin: 0; font-size: 2rem;}
+    .dashboard-header h1 {margin: 0; font-size: 2rem; letter-spacing: 0.2px;}
     .dashboard-header p {margin: 7px 0 0 0; opacity: 0.9;}
+
+    /* Insight cards: pinned white surface + pinned dark text, same reasoning
+       as the metric cards above. */
     .insight-card {
-        background: white;
+        background: #FFFFFF;
+        color: #1F2937;
         border-left: 4px solid #1F4E78;
         border-radius: 8px;
         padding: 12px 15px;
@@ -208,7 +345,15 @@ st.markdown(
         border-right: 1px solid #E5E7EB;
         border-bottom: 1px solid #E5E7EB;
     }
-    .section-note {color: #5B6573; font-size: 0.92rem;}
+
+    /* Recommendation / management-insight boxes use light pastel
+       backgrounds by design, so their text is pinned dark too. */
+    .rec-card, .mgmt-insight-card {color: #1F2937;}
+    .rec-card h4, .mgmt-insight-card h4 {color: #14202E; margin-top: 0;}
+
+    /* This note sits directly on the app background, so it should adapt
+       with the theme rather than being pinned. */
+    .section-note {color: var(--text-color); opacity: 0.62; font-size: 0.92rem;}
     </style>
     """),
     unsafe_allow_html=True,
@@ -424,7 +569,7 @@ with overview_tab:
 
     st.markdown(
         dedent("""\
-        <div style="
+        <div class="rec-card" style="
         background-color:#f8f9fa;
         padding:15px;
         border-left:8px solid #28a745;
@@ -440,7 +585,7 @@ with overview_tab:
 
     st.markdown(
         dedent("""\
-        <div style="
+        <div class="rec-card" style="
         background-color:#f8f9fa;
         padding:15px;
         border-left:8px solid #007bff;
@@ -456,7 +601,7 @@ with overview_tab:
 
     st.markdown(
         dedent("""\
-        <div style="
+        <div class="rec-card" style="
         background-color:#f8f9fa;
         padding:15px;
         border-left:8px solid #ffc107;
@@ -635,7 +780,7 @@ with product_tab:
 
         st.markdown(
             dedent(f"""\
-            <div style="
+            <div class="mgmt-insight-card" style="
                 background: linear-gradient(135deg, #F8FAFC, #EEF5FB);
                 border: 1px solid #D9E2EC;
                 border-left: 5px solid #286A9E;
@@ -1092,7 +1237,8 @@ with forecast_tab:
 
     def highlight_risk(row):
         color = {"High": "#FDECEA", "Medium": "#FEF6E7", "Low": "#EAF7EE"}.get(row["Risk Level"], "")
-        return [f"background-color: {color}"] * len(row)
+        style = f"background-color: {color}; color: #1F2937;" if color else "color: #1F2937;"
+        return [style] * len(row)
 
     st.dataframe(
         risk_df.style.apply(highlight_risk, axis=1),
